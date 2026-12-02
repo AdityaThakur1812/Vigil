@@ -1,6 +1,6 @@
 import MonitorCard from "./MonitorCard";
 
-const MonitorList = ({ monitors, loading, error, onDelete }) => {
+const MonitorList = ({ monitors, loading, error, onDelete , onToggle}) => {
   if (loading) {
     return (
       <div className="py-10 text-center text-gray-500">Loading monitors...</div>
@@ -29,7 +29,7 @@ const MonitorList = ({ monitors, loading, error, onDelete }) => {
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
       {monitors.map((monitor) => (
-        <MonitorCard key={monitor._id} monitor={monitor} onDelete={onDelete} />
+        <MonitorCard key={monitor._id} monitor={monitor} onDelete={onDelete} onToggle={onToggle}/>
       ))}
     </div>
   );

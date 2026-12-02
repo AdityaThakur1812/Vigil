@@ -8,6 +8,7 @@ const useMonitors = () => {
 
     const loadMonitors = useCallback(async() => {
         try{
+            setLoading(true);
             setError("");
             const data = await getMonitors();
             setMonitors(data.monitors);
@@ -65,7 +66,7 @@ const useMonitors = () => {
     },[loadMonitors]);
 
     return {
-        monitors,loading,error,loadMonitors,addMonitor,editMonitor,deleteMonitor
+        monitors,loading,error,loadMonitors,addMonitor,editMonitor,removeMonitor
     };
 };
 
