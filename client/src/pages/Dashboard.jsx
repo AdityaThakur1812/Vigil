@@ -14,10 +14,10 @@ function Dashboard() {
   const totalMonitors = monitors?.length || 0;
 
   const upMonitors =
-    monitors?.filter((monitor) => monitor.status === "up").length || 0;
+    monitors?.filter((monitor) => monitor.status==="active" && monitor.currentStatus === "up").length || 0;
 
   const downMonitors =
-    monitors?.filter((monitor) => monitor.status === "down").length || 0;
+    monitors?.filter((monitor) => monitor.status === "active" && monitor.currentStatus==="down").length || 0;
 
   const pausedMonitors =
     monitors?.filter((monitor) => monitor.status === "paused").length || 0;

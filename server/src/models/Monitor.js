@@ -30,7 +30,7 @@ const monitorSchema = new mongoose.Schema(
     status: {
       type: String,
       enum: ["active", "paused"],
-      default: "paused",
+      default: "active",
     },
 
     currentStatus : {

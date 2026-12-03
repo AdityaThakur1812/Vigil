@@ -17,7 +17,7 @@ const userSchema = new mongoose.Schema(
     password: {
       type: String,
       required: [true, "Password is reuired"],
-      elect: false,
+      select: false,
     },
   },
   {

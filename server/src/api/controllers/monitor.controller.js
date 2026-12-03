@@ -91,8 +91,8 @@ export const createMonitor = async (req, res) => {
     });
 
     return res.status(201).json({
-      status: true,
-      message: "Moniter created successfully",
+      success: true,
+      message: "Monitor created successfully",
       monitor,
     });
   } catch (error) {
