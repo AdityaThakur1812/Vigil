@@ -1,61 +1,7 @@
-import dns from "node:dns/promises";
-import ipaddr from "ipaddr.js";
+import { validateMonitorUrl } from "../../services/monitor.service.js";
 import Monitor from "../../models/Monitor.js";
 import  mongoose  from "mongoose";
 
-const validateMonitorUrl = async (value) => {
-  let parsedUrl;
-  try {
-    parsedUrl = new URL(value);
-  } catch {
-    throw new Error("Please enter a valid Url.");
-  }
-  if (!["http:", "https:"].includes(parsedUrl.protocol)) {
-    throw new Error("Only HTTP and HTTPS URLs are supported.");
-  }
-  if (parsedUrl.username || parsedUrl.password) {
-    throw new Error("URLs containing credentials not allowed.");
-  }
-
-  const hostname = parsedUrl.hostname.toLowerCase().replace(/\.$/, "");
-
-  if (
-    !hostname ||
-    hostname === "localhost" ||
-    hostname.endsWith(".localhost") ||
-    hostname.endsWith(".local") ||
-    hostname.endsWith(".internal")
-  ) {
-    throw new Error("Private or Local addresses are not allowed.");
-  }
-  let addresses;
-  if (ipaddr.isValid(hostname)) {
-    addresses = [hostname];
-  } else {
-    try {
-      const records = await dns.lookup(hostname, { all: true });
-      addresses = records.map((record) => record.address);
-    } catch {
-      throw new Error("The URL hostname could not be resolved");
-    }
-  }
-
-  if (!addresses.length) {
-    throw new Error("The URL hostname could not be resolved");
-  }
-
-  const hasPrivateAddress = addresses.some((address) => {
-    const parsedAddress = ipaddr.parse(address);
-    return parsedAddress.range() !== "unicast";
-  });
-
-  if (hasPrivateAddress) {
-    throw new Error(
-      "URLs resolving to private or reservedIP addresses are not allowed",
-    );
-  }
-  return parsedUrl.toString();
-};
 
 export const createMonitor = async (req, res) => {
   try {
