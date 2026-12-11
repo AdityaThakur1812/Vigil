@@ -1,3 +1,5 @@
+import {Link} from "react-router-dom";
+
 const MonitorCard = ({ monitor, onDelete, onToggle }) => {
   const getStatusStyle = (status) => {
     switch (status) {
@@ -12,6 +14,7 @@ const MonitorCard = ({ monitor, onDelete, onToggle }) => {
   };
 
   const isPaused = monitor.status === "paused";
+  const minuteWord= monitor.intervalMinutes === 1 ? "minute" : "minutes";
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between gap-4">
@@ -33,7 +36,7 @@ const MonitorCard = ({ monitor, onDelete, onToggle }) => {
         <div>
           <p className="text-xs text-gray-500">Check interval</p>
           <p className="mt-1 text-sm font-medium text-gray-800">
-            Every {monitor.intervalMinutes} minutes
+            Every {monitor.intervalMinutes} {minuteWord}
           </p>
         </div>
         <div>
@@ -42,6 +45,14 @@ const MonitorCard = ({ monitor, onDelete, onToggle }) => {
             {monitor.status}
           </p>
         </div>
+      </div>
+
+      <div className="mt-5 flex justify-end gap-2 border-t border-gray-100 pt-4">
+          <Link
+          to ={`/monitors/${monitor._id}/edit`}
+          className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-200">
+            Edit
+          </Link>
       </div>
       <div className="mt-5 flex justify-end border-t border-gray-100 pt-4">
         <button

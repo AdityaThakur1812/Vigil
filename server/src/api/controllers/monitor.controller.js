@@ -1,7 +1,20 @@
+import Check from "../../models/Check.js";
 import { validateMonitorUrl } from "../../services/monitor.service.js";
 import Monitor from "../../models/Monitor.js";
 import  mongoose  from "mongoose";
+import { scheduleMonitor,unscheduleMonitor } from "../../queues/scheduler.js";
 
+const syncSchedule =async(monitor) => {
+  try{
+    if(monitor.status=== "active"){
+      await scheduleMonitor(monitor);
+    }else {
+      await unscheduleMonitor(monitor._id);
+    }
+  }catch{
+    console.error("Could not update monitor schedule:", error.message);
+  }
+};
 
 export const createMonitor = async (req, res) => {
   try {
@@ -36,6 +49,7 @@ export const createMonitor = async (req, res) => {
       intervalMinutes: Number(intervalMinutes),
     });
 
+    await syncSchedule(monitor);
     return res.status(201).json({
       success: true,
       message: "Monitor created successfully",
@@ -183,7 +197,7 @@ export const updateMonitor = async (req, res) => {
     }
 
     await monitor.save();
-
+    await syncSchedule(monitor);
     return res.status(200).json({
       success: true,
       message: "Monitor updated successfully!",
@@ -222,6 +236,14 @@ export const deleteMonitor = async (req,res) => {
       });
     }
 
+    try{
+      await unscheduleMonitor(monitor._id);
+    }catch(error){
+      console.error("Could not remove monitor schedule:", error.message);
+    }
+
+    await Check.deleteMany({monitor : monitor._id});
+    
     return res.status(200).json({
       success : true,
       message : "Monitor deleted successfully!",

@@ -18,6 +18,7 @@ function App(){
       <Route element= {<ProtectedRoute/>}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/monitors/new" element={<MonitorForm/>}/>
+        <Route path="/monitors/:id/edit" element = {<MonitorForm />} />
       </Route>
       <Route path="/" element= {<Navigate to ="/login"replace />}/>
     </Routes>
