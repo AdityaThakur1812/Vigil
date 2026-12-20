@@ -21,6 +21,11 @@ const env = {
   JWT_SECRET: process.env.JWT_SECRET,
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || "7d",
   REDIS_URL: process.env.REDIS_URL,
+  SMTP_HOST : process.env.SMTP_HOST,
+  SMTP_PORT : Number(process.env.SMTP_PORT) ||587,
+  SMTP_USER : process.env.SMTP_USER,
+  SMTP_PASS : process.env.SMTP_PASS,
+  EMAIL_FROM : process.env.EMAIL_FROM || process.env.SMTP_USER,
 };
 
 export default env;
